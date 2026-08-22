@@ -18,7 +18,7 @@ For code: Would it pass code review? For explanations: Would someone who knows t
 - 0.4: Invents new patterns when existing ones would work. Inconsistent style with the surrounding code.
 - 0.0: Ignores codebase conventions entirely. Looks like it was written for a different project.
 
-Check for: Does it use the same framework patterns (Apollo for backend, Mobius for client)? Same dependency injection approach? Same logging/metrics style? Same test framework (JUnit 5 not 4, proper TestContainers usage)? If the codebase uses gRPC, does the code use gRPC?
+Check for: Does it use the frameworks and architectural patterns already present in the codebase? Same dependency injection approach? Same logging and metrics style? Same test framework and version? If the codebase uses gRPC, does the change use gRPC consistently?
 
 ## Minimality (weight: 0.20)
 - 1.0: Minimal diff for the problem scope. No unnecessary refactoring, no extra features, no "while I'm here" changes. Does exactly what was asked.

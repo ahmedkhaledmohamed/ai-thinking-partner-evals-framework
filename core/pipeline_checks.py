@@ -2,7 +2,7 @@
 Data pipeline integrity validation.
 
 Checks schema validity, freshness, row counts, and null fields
-for Ahmed's data pipelines (product-catalog, orchestration-dashboard, etc.).
+for user-configured data pipelines.
 
 All check functions are independently callable — they don't require
 the full pipeline runner.
@@ -29,7 +29,7 @@ class Severity(str, Enum):
 
 @dataclass
 class PipelineCheck:
-    pipeline: str  # "product-catalog", "orchestration-dashboard", etc.
+    pipeline: str  # User-configured pipeline name
     check_name: str  # "schema_valid", "freshness", "row_count", "null_check"
     severity: Severity
     passed: bool
@@ -60,43 +60,18 @@ class PipelineConfig:
 
 
 # ---------------------------------------------------------------------------
-# Default pipeline configurations for Ahmed's ecosystem
+# Portable example pipeline configuration
 # ---------------------------------------------------------------------------
 
 PIPELINES: dict[str, PipelineConfig] = {
-    "product-catalog": PipelineConfig(
-        name="Product Catalog",
-        data_dir="~/Developer/Client-Messaging-Product-Catalog/site/data/",
+    "example-pipeline": PipelineConfig(
+        name="Example Pipeline",
+        data_dir="~/data/example-pipeline/",
         expected_files=[
-            "moments.json",
-            "push-performance.json",
-            "reachability.json",
-            "format-performance.json",
-            "delivery-funnel.json",
-            "use-case-breakdown.json",
-            "social-metrics.json",
-            "message-landscape.json",
-            "message-landscape-segments.json",
-            "optout-signals.json",
-            "delivery-health.json",
-            "user-frequency.json",
+            "report.json",
+            "metrics.json",
         ],
         freshness_hours=48,
-        row_count_golden={},
-        critical_fields={},
-    ),
-    "orchestration-dashboard": PipelineConfig(
-        name="Orchestration Dashboard",
-        data_dir="~/Developer/ClientMessaging/orchestration-dashboard/public/data/",
-        expected_files=[
-            "channel-health.json",
-            "operators.json",
-            "formats.json",
-            "categories.json",
-            "collision.json",
-            "frequency-cap.json",
-        ],
-        freshness_hours=24,
         row_count_golden={},
         critical_fields={},
     ),

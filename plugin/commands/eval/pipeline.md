@@ -10,9 +10,8 @@ Run integrity checks on data pipelines.
 
 ## Usage
 - `/eval:pipeline all` — check all configured pipelines
-- `/eval:pipeline product-catalog` — check a specific pipeline
-- `/eval:pipeline orchestration-dashboard` — check a specific pipeline
-- `/eval:pipeline --snapshot product-catalog` — save current outputs as golden files
+- `/eval:pipeline example-pipeline` — check a specific pipeline
+- `/eval:pipeline --snapshot example-pipeline` — save current outputs as golden files
 
 ## Instructions
 
@@ -23,7 +22,7 @@ Run integrity checks on data pipelines.
 3. Run the pipeline checks using the framework's Python module:
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -c "
 from core.pipeline_checks import run_all_pipelines, format_pipeline_report
 results = run_all_pipelines(pipeline_names=PIPELINE_ARG)
@@ -33,28 +32,28 @@ print(format_pipeline_report(results))
 
 Replace `PIPELINE_ARG` with:
 - `None` when the argument is `all` (checks every configured pipeline)
-- `['product-catalog']` (or whichever name was given) for a single pipeline
+- `['example-pipeline']` (or whichever name was given) for a single pipeline
 
 4. Display results as a markdown table with traffic-light indicators.  Use this layout:
 
 ```
 | Pipeline | Check | Status | Value | Threshold |
 |----------|-------|--------|-------|-----------|
-| product-catalog | schema_valid | OK   | dict  | -         |
-| product-catalog | freshness    | WARN | 52h   | <48h      |
+| example-pipeline | schema_valid | OK   | dict  | -         |
+| example-pipeline | freshness    | WARN | 52h   | <48h      |
 ```
 
 5. If any CRITICAL checks fail, highlight them prominently at the top of the output:
 
 ```
 ## Critical Failures
-- [product-catalog] file_present: MISSING: moments.json
+- [example-pipeline] file_present: MISSING: report.json
 ```
 
 6. **Snapshot flow** (`--snapshot`):
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -c "
 from core.golden import snapshot_pipeline_golden
 saved = snapshot_pipeline_golden('PIPELINE_NAME')
@@ -79,11 +78,11 @@ Pipeline configs are stored in `core/pipeline_checks.py` as defaults and can be 
 
 ```yaml
 pipelines:
-  product-catalog:
+  example-pipeline:
     freshness_hours: 72
     row_count_golden:
-      moments.json: 20
-      push-performance.json: 50
+      report.json: 20
+      metrics.json: 50
   my-custom-pipeline:
     name: My Pipeline
     data_dir: ~/data/output/

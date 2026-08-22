@@ -36,65 +36,9 @@ class McpCheck:
         }
 
 
-# Documented MCP quirks discovered through usage.
-# Keys match server names in ~/.claude/settings.json -> mcpServers.
-KNOWN_QUIRKS: dict[str, dict[str, str]] = {
-    "groove-mcp": {
-        "name": "additionalOrgs field unreliable",
-        "description": (
-            "get-definition-of-done response may omit or partially return "
-            "additionalOrgs. Observed on DOD-8800 (field absent) and DOD-8189 "
-            "(omitted Delivery Pod despite UI showing it)."
-        ),
-        "workaround": (
-            "Use indirectOrgs filter on list-definitions-of-done as the "
-            "canonical signal. Never disprove a tag from the detail call alone."
-        ),
-    },
-    "code-search": {
-        "name": "uppercase OR treated as literal",
-        "description": (
-            "Zoekt treats uppercase OR as a literal search term, not a "
-            "boolean operator. Queries like 'cache OR redis' search for "
-            "the literal string 'OR'."
-        ),
-        "workaround": "Use lowercase 'or' or pipe '|' for alternation.",
-    },
-    "bigquery-mcp": {
-        "name": "old partitions may 404",
-        "description": (
-            "Querying very old date partitions may return table-not-found "
-            "errors even when the table exists with newer partitions."
-        ),
-        "workaround": (
-            "Always check partition availability with "
-            "INFORMATION_SCHEMA.PARTITIONS before querying historical data."
-        ),
-    },
-    "google-drive": {
-        "name": "mime_type omission creates Google Doc",
-        "description": (
-            "When creating a file via the Drive MCP, omitting mime_type "
-            "defaults to Google Doc format. Setting mime_type='text/html' "
-            "creates an HTML file, not a Doc."
-        ),
-        "workaround": (
-            "Omit mime_type to create a Google Doc from HTML content. "
-            "Only set mime_type explicitly when you want a non-Doc format."
-        ),
-    },
-    "text2sql-mcp": {
-        "name": "may generate invalid table references",
-        "description": (
-            "Natural language queries about uncommon tables can produce "
-            "SQL referencing non-existent datasets or wrong project IDs."
-        ),
-        "workaround": (
-            "Always validate generated SQL table references before execution. "
-            "Cross-check with bigquery-mcp or INFORMATION_SCHEMA."
-        ),
-    },
-}
+# Optional, user-maintained MCP quirks.
+# Keys should match server names in ~/.claude/settings.json -> mcpServers.
+KNOWN_QUIRKS: dict[str, dict[str, str]] = {}
 
 
 def load_mcp_config() -> dict:

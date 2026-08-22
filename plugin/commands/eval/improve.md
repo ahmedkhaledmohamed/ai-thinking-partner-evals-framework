@@ -18,7 +18,7 @@ Analyze accumulated eval data, identify quality gaps, and propose specific impro
 1. Run the insights engine:
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -m core.insights
 ```
 

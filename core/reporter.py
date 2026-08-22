@@ -705,7 +705,7 @@ def generate_dashboard_html(results_dir: str | None = None, output_path: str | N
     - Recent eval list
     - Regression alerts
 
-    Uses inline CSS, no external dependencies. Dark theme with Spotify green.
+    Uses inline CSS, no external dependencies. Dark theme with a green accent.
     Returns the HTML string and optionally writes to output_path.
     """
     config = load_config()
