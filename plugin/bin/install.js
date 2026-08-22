@@ -425,7 +425,7 @@ async function main() {
 
   console.log();
   console.log(
-    `  ${DIM}Docs: https://github.com/ahmedkhaledmohamed/ai-evals-framework${RESET}`
+    `  ${DIM}Docs: https://github.com/ahmedkhaledmohamed/ai-thinking-partner-evals-framework${RESET}`
   );
   console.log();
 }

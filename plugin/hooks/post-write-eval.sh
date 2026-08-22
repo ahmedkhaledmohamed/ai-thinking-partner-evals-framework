@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-FRAMEWORK_DIR="${AI_EVALS_FRAMEWORK_DIR:-/Users/ahmedm/Developer/ai-evals-framework}"
+FRAMEWORK_DIR="${AI_EVALS_FRAMEWORK_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 
 # Read file_path from stdin JSON
 FILE_PATH=$(cat | python3 -c "import sys,json; print(json.load(sys.stdin).get('tool_input',{}).get('file_path',''))" 2>/dev/null) || exit 0

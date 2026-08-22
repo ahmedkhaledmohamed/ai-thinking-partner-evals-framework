@@ -431,8 +431,9 @@ def sync_date(target_date: str, project_filter: str = None) -> int:
     return written
 
 
-def run_retroactive(project_filter: str = "ClientMessaging", days: int = 30, dry_run: bool = False):
+def run_retroactive(project_filter: str | None = None, days: int = 30, dry_run: bool = False):
     """Run retroactive evals on past sessions."""
+    project_filter = project_filter or Path.cwd().name
     config = load_config()
     ensure_dirs(config)
     runner = EvalRunner()

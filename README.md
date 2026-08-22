@@ -28,8 +28,8 @@ code_technical          7       0.71    YELLOW
 data_analysis           1       0.65    YELLOW
 pipeline                2       0.64    YELLOW
 
-Best:  session-state-may28-final.md — scored 1.00
-Worst: inapp-effectiveness-summary.md — scored 0.55
+Best:  product-brief-final.md — scored 1.00
+Worst: weekly-update-draft.md — scored 0.55
 ```
 
 ### LLM-as-Judge Scorecard
@@ -37,7 +37,7 @@ Worst: inapp-effectiveness-summary.md — scored 0.55
 When you run `/eval:check <file>`, the framework sends the document to a separate Claude instance with a scoring rubric:
 
 ```
-Eval Scorecard: ws1-surface-analysis.md
+Eval Scorecard: checkout-analysis.md
 
 Dimension              Score   Status
 completeness            0.92   GREEN
@@ -49,46 +49,39 @@ intellectual_honesty    0.70   YELLOW
 Overall                 0.72   YELLOW
 
 Weaknesses:
- - Analysis identifies new surface work needed but stops short of
-   naming owners or specifying estimated effort
- - Impression cap data cited without source attribution
- - 6 of 11 interventions appear only in summary matrix with no
-   individual analysis — no rationale for the omission
+ - Analysis identifies follow-up work but stops short of naming
+   owners or specifying estimated effort
+ - Conversion data is cited without source attribution
+ - Several recommendations appear only in the summary matrix with
+   no individual analysis or rationale
 ```
 
 ### Pipeline Integrity Checks
 
 ```
-Pipeline: orchestration-dashboard — 10/16 checks passed
+Pipeline: example-pipeline — 4/5 checks passed
 
 Check           Status   Value              Threshold
-directory       OK       public/data/       -
-channel-health  OK       valid JSON         -
-freshness       CRIT     1981h old          <24h
-categories.json CRIT     MISSING            -
-collision.json  CRIT     MISSING            -
-operators       OK       valid JSON         -
+directory       OK       ~/data/example/    -
+report.json     OK       valid JSON         -
+freshness       WARN     52h old            <48h
+metrics.json    OK       valid JSON         -
 null_check      OK       0 nulls            -
 ```
 
 ### MCP Server Reliability
 
 ```
-MCP Reliability — 16/16 reachable, avg 72ms
+MCP Reliability — 3/3 reachable, avg 72ms
 
 Server                         Status   Latency
-aika-search                    OK       64ms
-bigquery-mcp                   OK       58ms
-code-search                    OK       71ms
-groove-mcp                     OK       83ms
-slack-mcp                      OK       67ms
-the-hub (stdio)                OK       local
+search-server                  OK       64ms
+analytics-server               OK       71ms
+local-files (stdio)            OK       local
 ...
 
 Known Quirks:
- - groove-mcp: additionalOrgs field may be absent in
-   get-definition-of-done responses
- - code-search: uppercase OR treated as literal, use | instead
+ - Add deployment-specific behavior to `KNOWN_QUIRKS` locally
 ```
 
 ### Conversation Quality (Retroactive)

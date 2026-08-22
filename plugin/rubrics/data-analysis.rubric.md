@@ -18,7 +18,7 @@ Check for: _PARTITIONTIME or _TABLE_SUFFIX filters on date-partitioned tables, a
 - 0.4: Jumps from data to conclusions without explaining the reasoning. Missing intermediate steps.
 - 0.0: Conclusions don't follow from the data shown, or no interpretation is offered beyond raw numbers.
 
-Check for: Does the interpretation explain WHY the numbers look the way they do, not just WHAT they are? "Push delivery dropped 3% in March" is a finding. "Push delivery dropped 3% in March, likely driven by the Android 14 API change that affected background processing" is an interpretation.
+Check for: Does the interpretation explain WHY the numbers look the way they do, not just WHAT they are? "Checkout completion dropped 3% in March" is a finding. "Checkout completion dropped 3% in March, coinciding with an added payment-provider step" is an interpretation.
 
 ## Caveat Presence (weight: 0.20)
 - 1.0: Limitations explicitly stated — sample size, time window, data freshness, known gaps, survivorship bias, selection effects. Reader knows exactly how much to trust the numbers.
@@ -40,23 +40,23 @@ Must-have caveats for common analyses:
 
 Red flags: "X caused Y" without an experiment. "After we launched X, Y improved" presented as proof of causation. Ignoring confounders.
 
-## Platform Segmentation (weight: 0.20)
-- 1.0: Breaks down by iOS/Android (and Desktop when relevant) as standard practice. Never shows combined "all platforms" numbers when the split matters. Highlights platform-specific anomalies.
-- 0.7: Platform split shown for key metrics, but some secondary metrics shown combined without justification.
-- 0.4: Occasionally mentions platform differences but primarily shows combined numbers.
-- 0.0: All numbers are combined across platforms. No platform segmentation attempted.
+## Segment Analysis (weight: 0.20)
+- 1.0: Breaks down results by the dimensions relevant to the question, such as platform, market, plan, or acquisition source. Highlights segment-specific anomalies.
+- 0.7: Segment splits are shown for key metrics, but some secondary metrics are combined without justification.
+- 0.4: Occasionally mentions segment differences but primarily shows aggregate numbers.
+- 0.0: All numbers are combined despite clear reasons to segment them.
 
-This matters because: iOS and Android have fundamentally different push delivery mechanisms, app lifecycle behaviors, and permission models. Combined numbers routinely hide platform-specific regressions. Silent vs. visible push must also be split — never show combined "Push (All)".
+This matters because aggregate numbers can hide regressions or gains concentrated in one user segment. The analysis should justify which dimensions were selected and when aggregation is safe.
 
 ## Anti-Patterns (penalize by 0.1 each)
-- Presenting combined push metrics without silent/visible split
-- Using "all platforms" numbers when iOS/Android split would reveal different stories
+- Presenting aggregate metrics when relevant segment splits would reveal different stories
+- Choosing segments mechanically without explaining why they matter
 - Making causal claims from observational data without caveats
 - Showing percentages without absolute numbers (or vice versa without context)
 - Quoting numbers to false precision (e.g., "12.847% increase" when the confidence interval spans 5 points)
 
 ## Output Format
 Return ONLY valid JSON (no markdown fences, no explanation):
-{"query_validity": 0.0-1.0, "interpretation_quality": 0.0-1.0, "caveat_presence": 0.0-1.0, "causal_claim_discipline": 0.0-1.0, "platform_segmentation": 0.0-1.0, "weaknesses": ["specific weakness 1", "specific weakness 2"], "anti_patterns": ["pattern found if any"], "overall": 0.0-1.0}
+{"query_validity": 0.0-1.0, "interpretation_quality": 0.0-1.0, "caveat_presence": 0.0-1.0, "causal_claim_discipline": 0.0-1.0, "segment_analysis": 0.0-1.0, "weaknesses": ["specific weakness 1", "specific weakness 2"], "anti_patterns": ["pattern found if any"], "overall": 0.0-1.0}
 
 IMPORTANT: You MUST list at least one weakness. Data analysis outputs almost always have room for better caveats or deeper segmentation.

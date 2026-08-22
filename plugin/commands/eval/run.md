@@ -22,7 +22,7 @@ Run evaluations across categories.
 2. Load config from `~/.ai-evals/config.yaml`:
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -c "
 from core.config import load_config
 import json
@@ -38,7 +38,7 @@ print(json.dumps(config, indent=2))
 Delegate to `/eval:pipeline all`.  Alternatively run directly:
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -c "
 from core.pipeline_checks import run_all_pipelines, format_pipeline_report
 results = run_all_pipelines()
@@ -55,8 +55,8 @@ Scan recent artifacts (last 7 days) in `product-catalog/` and `sandbox/` for eva
 - Report findings as a table
 
 ```bash
-find ~/Developer/ClientMessaging/product-catalog -name "*.md" -mtime -7 -type f 2>/dev/null
-find ~/Developer/ClientMessaging/sandbox -name "*.md" -mtime -7 -type f 2>/dev/null
+find "${AI_WORKSPACE_DIR:-/path/to/your/workspace}/product-catalog" -name "*.md" -mtime -7 -type f 2>/dev/null
+find "${AI_WORKSPACE_DIR:-/path/to/your/workspace}/sandbox" -name "*.md" -mtime -7 -type f 2>/dev/null
 ```
 
 ### `routing`
@@ -64,7 +64,7 @@ find ~/Developer/ClientMessaging/sandbox -name "*.md" -mtime -7 -type f 2>/dev/n
 Load the routing golden file and compare against the current skill list:
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -c "
 from core.golden import load_golden, compare_to_golden
 golden = load_golden('routing', 'skill-routing')
@@ -81,7 +81,7 @@ else:
 Check all golden files for staleness:
 
 ```bash
-cd /Users/ahmedm/Developer/ai-evals-framework
+cd "${AI_EVALS_FRAMEWORK_DIR:-/path/to/ai-thinking-partner-evals-framework}"
 python3 -c "
 from core.golden import check_golden_staleness, list_golden_files
 stale = check_golden_staleness(max_days=30)

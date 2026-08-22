@@ -142,18 +142,16 @@ def check_golden_staleness(golden_dir: str | None = None, max_days: int = 30) ->
 
 
 # ---------------------------------------------------------------------------
-# Topic extraction  (ported from Nestor's eval_runner._extract_topics)
+# Topic extraction
 # ---------------------------------------------------------------------------
 
-# Domain terms relevant to Ahmed's messaging ecosystem.  These are checked
-# case-insensitively against the text to augment the regex-based extraction.
+# Portable product and engineering terms. These are checked case-insensitively
+# against the text to augment the regex-based extraction.
 _DOMAIN_TERMS = [
-    "pendragon", "goodfeathers", "raven", "fiona", "tron", "pushka",
-    "goose", "longclaw", "gabito", "mastermyr",
-    "bigtable", "pubsub", "grpc", "protobuf",
-    "push", "inbox", "in-app", "opt-in", "opt-out",
-    "frequency", "capping", "delivery", "reachability",
-    "moments", "orchestration", "campaign",
+    "api", "database", "queue", "cache", "grpc", "protobuf",
+    "search", "checkout", "billing", "onboarding", "permissions",
+    "latency", "reliability", "availability",
+    "workflow", "automation", "campaign",
     "mau", "conversion", "retention", "churn",
     "experiment", "a/b test", "treatment", "control",
 ]
