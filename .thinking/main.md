@@ -10,7 +10,7 @@ After making one non-showcase repository private, Ahmed chose to keep Khalil and
 
 ## Key Decisions
 
-The AI Thinking Partner Evals Framework remains public. Intentional authorship stays, while Spotify email addresses, machine-specific paths, Client Messaging defaults, internal system names, MCP behavior notes, and work-derived rubric examples are replaced with portable configuration and generic examples.
+The AI Thinking Partner Evals Framework remains public. Intentional authorship stays, while organization-specific email addresses, machine-specific paths, internal defaults, system names, implementation notes, and workplace-derived rubric examples are replaced with portable configuration and generic examples.
 
 ## Pivot
 
