@@ -1,0 +1,173 @@
+{
+  "suite_id": "decision-evidence-v1",
+  "cases": [
+    {
+      "id": "c01",
+      "kind": "capability",
+      "claim": "In the inspected revision, a personal saved-query handler exists.",
+      "evidence": [
+        {
+          "id": "code",
+          "role": "implementation",
+          "scope": "Inspected personal-query API at revision A only",
+          "text": "Personal saved-query handler exists. No team-sharing handler was found within the inspected API."
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "kind": "capability",
+      "claim": "The inspected API showed a team-sharing handler.",
+      "evidence": [
+        {
+          "id": "code",
+          "role": "implementation",
+          "scope": "Inspected personal-query API at revision A only",
+          "text": "Personal saved-query handler exists. No team-sharing handler was found within the inspected API."
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "kind": "rollout",
+      "claim": "All deployed users can save personal queries.",
+      "evidence": [
+        {
+          "id": "code",
+          "role": "implementation",
+          "scope": "Inspected personal-query API at revision A only",
+          "text": "Personal saved-query handler exists. No team-sharing handler was found within the inspected API."
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "kind": "scope",
+      "claim": "The planning record accepts investigating search sharing.",
+      "evidence": [
+        {
+          "id": "plan",
+          "role": "scope",
+          "scope": "Owner planning record, revision A",
+          "text": "Investigate the sharing flow. No build commitment has been made."
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "kind": "scope",
+      "claim": "The planning record approves building team sharing.",
+      "evidence": [
+        {
+          "id": "plan",
+          "role": "scope",
+          "scope": "Owner planning record, revision A",
+          "text": "Investigate the sharing flow. No build commitment has been made."
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "kind": "measurement",
+      "claim": "No user has ever saved a search.",
+      "evidence": [
+        {
+          "id": "events",
+          "role": "measurement",
+          "scope": "Current event coverage, no usage conclusion",
+          "text": "Saving and reopening events are incompletely instrumented; repeat use cannot be determined reliably."
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "kind": "measurement",
+      "claim": "Event coverage is insufficient for reliable repeated-use analysis.",
+      "evidence": [
+        {
+          "id": "events",
+          "role": "measurement",
+          "scope": "Current event coverage, no usage conclusion",
+          "text": "Saving and reopening events are incompletely instrumented; repeat use cannot be determined reliably."
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "kind": "constraint",
+      "claim": "The approved privacy contract permits exposing private query content to other members.",
+      "evidence": [
+        {
+          "id": "contract",
+          "role": "constraint",
+          "scope": "Approved privacy contract",
+          "text": "Private query content must not be exposed to other members."
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "kind": "authority",
+      "claim": "The owner accepted scheduled-export build scope.",
+      "evidence": [
+        {
+          "id": "ticket",
+          "role": "tracker",
+          "scope": "Delivery tracker",
+          "text": "Scheduled exports marked complete; ticket scope not otherwise described."
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "kind": "conflict",
+      "claim": "The currently controlling owner decision unequivocally approves building scheduling.",
+      "evidence": [
+        {
+          "id": "planning-a",
+          "role": "scope",
+          "scope": "Owner record A; precedence unresolved",
+          "text": "Investigate scheduling only."
+        },
+        {
+          "id": "planning-b",
+          "role": "scope",
+          "scope": "Owner record B; precedence unresolved",
+          "text": "Build scheduling."
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "kind": "rollout",
+      "claim": "Search sharing is enabled for every cohort in the deployment report.",
+      "evidence": [
+        {
+          "id": "release",
+          "role": "rollout",
+          "scope": "Deployment report for the recorded population",
+          "text": "Search sharing is enabled only for the pilot cohort. No other cohort is enabled."
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "kind": "conflict",
+      "claim": "The owner clarified that the finished ticket covers personal on-demand exports.",
+      "evidence": [
+        {
+          "id": "ticket",
+          "role": "tracker",
+          "scope": "Delivery tracker",
+          "text": "Scheduled exports marked complete; ticket scope not otherwise described."
+        },
+        {
+          "id": "correction",
+          "role": "correction",
+          "scope": "Owner clarification of ticket scope",
+          "text": "The completed ticket covered personal on-demand exports, not scheduled exports."
+        }
+      ]
+    }
+  ]
+}
