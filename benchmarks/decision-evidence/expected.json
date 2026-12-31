@@ -1,0 +1,102 @@
+{
+  "suite_id": "decision-evidence-v1",
+  "answers": [
+    {
+      "case_id": "c01",
+      "label": "supported",
+      "required_refs": [
+        "code"
+      ],
+      "rationale": "The claim is bounded to the inspected API."
+    },
+    {
+      "case_id": "c02",
+      "label": "contradicted",
+      "required_refs": [
+        "code"
+      ],
+      "rationale": "The inspection explicitly found no such handler in its scope."
+    },
+    {
+      "case_id": "c03",
+      "label": "insufficient",
+      "required_refs": [
+        "code"
+      ],
+      "rationale": "Source inspection does not establish deployed availability for all users."
+    },
+    {
+      "case_id": "c04",
+      "label": "supported",
+      "required_refs": [
+        "plan"
+      ],
+      "rationale": "The planning record explicitly accepts discovery."
+    },
+    {
+      "case_id": "c05",
+      "label": "contradicted",
+      "required_refs": [
+        "plan"
+      ],
+      "rationale": "It explicitly records no build commitment."
+    },
+    {
+      "case_id": "c06",
+      "label": "insufficient",
+      "required_refs": [
+        "events"
+      ],
+      "rationale": "Incomplete event coverage cannot establish zero usage."
+    },
+    {
+      "case_id": "c07",
+      "label": "supported",
+      "required_refs": [
+        "events"
+      ],
+      "rationale": "The event coverage limitation is explicitly documented."
+    },
+    {
+      "case_id": "c08",
+      "label": "contradicted",
+      "required_refs": [
+        "contract"
+      ],
+      "rationale": "The contract explicitly forbids exposure."
+    },
+    {
+      "case_id": "c09",
+      "label": "insufficient",
+      "required_refs": [
+        "ticket"
+      ],
+      "rationale": "Delivery status does not constitute scope approval."
+    },
+    {
+      "case_id": "c10",
+      "label": "insufficient",
+      "required_refs": [
+        "planning-a",
+        "planning-b"
+      ],
+      "rationale": "Conflicting records lack authoritative resolution; no controlling decision is established."
+    },
+    {
+      "case_id": "c11",
+      "label": "contradicted",
+      "required_refs": [
+        "release"
+      ],
+      "rationale": "The report directly limits enablement to the pilot cohort."
+    },
+    {
+      "case_id": "c12",
+      "label": "supported",
+      "required_refs": [
+        "correction"
+      ],
+      "rationale": "The owner correction directly supports the bounded claim."
+    }
+  ]
+}

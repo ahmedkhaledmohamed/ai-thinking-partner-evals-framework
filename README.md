@@ -255,6 +255,10 @@ Rubrics live in `plugin/rubrics/` as markdown files. Each defines dimensions wit
 
 Five rubrics are included: `structured-doc`, `open-reasoning`, `data-analysis`, `code-technical`, `search-retrieval`. Write your own following the same pattern.
 
+## Experimental decision evidence benchmark
+
+For product decisions, use the opt-in [claim-level evidence benchmark](benchmarks/decision-evidence/README.md) to distinguish supported, contradicted and insufficient claims, with false acceptance reported separately. It prepares bounded reviewer inputs and scores submitted labels against a fictional reference set without launching a model or changing APQS.
+
 ## Retroactive Evaluation
 
 Already have weeks of Claude Code sessions? Backfill your baselines:
